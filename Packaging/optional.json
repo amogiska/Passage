@@ -1,0 +1,230 @@
+{
+  "qwen": {
+    "repo": "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit",
+    "revision": "41d3337e8b7f2843a75841595fc14e4b9a7a4b96",
+    "files": [
+      {
+        "path": "config.json",
+        "digest": "43f29f9ab55cf387bd2ce1d07e9d95a5ca8974fa2fda4e2b45c13ae64aad3bfa",
+        "size": 6058
+      },
+      {
+        "path": "generation_config.json",
+        "digest": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+        "size": 245
+      },
+      {
+        "path": "merges.txt",
+        "digest": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "size": 1671839
+      },
+      {
+        "path": "model.safetensors",
+        "digest": "b696f4bf45f54497b6de758981e76f1410bd68af05a657477dee466b0202df1a",
+        "size": 2393308931
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "digest": "2551ed02dc288b90cd6b7ec98652433f08ef2ae98fb3eda5248a4b9e5b47d08b",
+        "size": 71786
+      },
+      {
+        "path": "preprocessor_config.json",
+        "digest": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+        "size": 127
+      },
+      {
+        "path": "speech_tokenizer/config.json",
+        "digest": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "size": 2336
+      },
+      {
+        "path": "speech_tokenizer/configuration.json",
+        "digest": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+        "size": 76
+      },
+      {
+        "path": "speech_tokenizer/model.safetensors",
+        "digest": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "size": 682293092
+      },
+      {
+        "path": "speech_tokenizer/preprocessor_config.json",
+        "digest": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+        "size": 234
+      },
+      {
+        "path": "tokenizer_config.json",
+        "digest": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+        "size": 7344
+      },
+      {
+        "path": "vocab.json",
+        "digest": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "size": 2776833
+      }
+    ]
+  },
+  "fish": {
+    "repo": "mlx-community/fish-audio-drama-3-4bit",
+    "revision": "2b0c8028998533972e77359cce56b8bf1c5d6d4a",
+    "files": [
+      {
+        "path": "LICENSE",
+        "digest": "733a32442087acbda12ecafe8e71eb8ee5890c89b50ce7ac4ea3777faa3c823e",
+        "size": 19685
+      },
+      {
+        "path": "NOTICE",
+        "digest": "b076fbafebd5a20d4c812109aa34f36dbd4c1db1deb645c3d3935482d13ace11",
+        "size": 983
+      },
+      {
+        "path": "README.md",
+        "digest": "b91974cdbaa7d1cd4483519b9251b1c4e40bb1cad491c309414c4f58f7fec083",
+        "size": 3669
+      },
+      {
+        "path": "chat_template.jinja",
+        "digest": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "size": 7756
+      },
+      {
+        "path": "codec.safetensors",
+        "digest": "6ff9d6f07920b2155e3a48ada21956004b96df9114d255ed9f0788484ba73040",
+        "size": 1572080341
+      },
+      {
+        "path": "config.json",
+        "digest": "a829790347e2786a6c37096a986a34d25d8aef8dc51147604f5a64045b7bee19",
+        "size": 53444
+      },
+      {
+        "path": "model-00001.safetensors",
+        "digest": "b536cbc7a6da2d499e119d929063d60f8d11cf98bd5a823e9f9655b3aeee73cf",
+        "size": 4324625361
+      },
+      {
+        "path": "model-00002.safetensors",
+        "digest": "0447f2ddba6053bc148d49fed29272232b0d10defab789c9de1bfceecdd97709",
+        "size": 4390422858
+      },
+      {
+        "path": "model-00003.safetensors",
+        "digest": "48d4c171fd6bfe29cbd064a9ca78b953c51da1002a6599b7e3eedc70d7af9955",
+        "size": 4304379873
+      },
+      {
+        "path": "model-00004.safetensors",
+        "digest": "2abf029c2002f66b52448259d7b7060afb64114044e098a87b752c5ae28252b0",
+        "size": 4426404468
+      },
+      {
+        "path": "model-00005.safetensors",
+        "digest": "37afe300c944dadcdfae3570b13d9b0ff2cf89d79bd3e093886ef1c932ef14f9",
+        "size": 4302695649
+      },
+      {
+        "path": "model-00006.safetensors",
+        "digest": "e82053be4e90178f9789ab83310512248af16ce58bf35bbc41129282ce94ed0e",
+        "size": 439426211
+      },
+      {
+        "path": "special_tokens_map.json",
+        "digest": "08aed9e321dc05275ac68cf883bfa96006b3fc09ff5cccadf262b6bce0873adb",
+        "size": 102779
+      },
+      {
+        "path": "tokenizer.json",
+        "digest": "0e9b9db76b2f0389b04b6ef057a2ac3b89100b7e96f2dd7034d19580a09654d6",
+        "size": 20791070
+      },
+      {
+        "path": "tokenizer_config.json",
+        "digest": "00e800279d8436c324b924e97872c7eacd2b19406aa0fe71eeb557b4cd53aa3e",
+        "size": 103580
+      }
+    ]
+  },
+  "breeze": {
+    "repo": "mlx-community/Breeze-TTS-2-mlx",
+    "revision": "3c8829fb7fd335818f085cd2ef49b4100c0e46c8",
+    "files": [
+      {
+        "path": "LICENSE",
+        "digest": "2a143ae167cb0253d95bafa694e415570dcce336d712230d205c538523bbd855",
+        "size": 18856
+      },
+      {
+        "path": "NOTICE",
+        "digest": "70bc248b98e5bb527f160c86be56d60ef8c63776c43051273643db036ebee40d",
+        "size": 146
+      },
+      {
+        "path": "README.md",
+        "digest": "eeb18eda37ac74fbe3d393972e38d2203da625149e2066c2cd305cc3dcac6e30",
+        "size": 875
+      },
+      {
+        "path": "audio_tokenizer/config.json",
+        "digest": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+        "size": 2336
+      },
+      {
+        "path": "audio_tokenizer/configuration.json",
+        "digest": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+        "size": 76
+      },
+      {
+        "path": "audio_tokenizer/model.safetensors",
+        "digest": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+        "size": 682293092
+      },
+      {
+        "path": "audio_tokenizer/preprocessor_config.json",
+        "digest": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+        "size": 234
+      },
+      {
+        "path": "config.json",
+        "digest": "11f40bae4cb68c87638d3998c78926f7b5143c4ca7aa782e50c02209dbb072c0",
+        "size": 12176
+      },
+      {
+        "path": "generation_config.json",
+        "digest": "2ef3f2c0ab8d9ad241059138a795433c5410fd9954efb9625674ecd2a9529434",
+        "size": 251
+      },
+      {
+        "path": "model-00001-of-00002.safetensors",
+        "digest": "06c0acb9057e13659aa297a889001dcf86f181d1355ef84c1134ba8b72313572",
+        "size": 4904052381
+      },
+      {
+        "path": "model-00002-of-00002.safetensors",
+        "digest": "83e7d3a903b70a0be2a1f3dc1b37c4605678536efe9e1a45b86fd70599f5bf77",
+        "size": 2004566801
+      },
+      {
+        "path": "model.safetensors.index.json",
+        "digest": "b2b8ad998777f80440a51b8504d22c44575623e8bae3a76a925bccc59725ad02",
+        "size": 73409
+      },
+      {
+        "path": "special_tokens_map.json",
+        "digest": "194f265bb588d142a16f27d9576104eb3dab3d7ba9961541d2d6e3d5e77e6470",
+        "size": 886
+      },
+      {
+        "path": "tokenizer.json",
+        "digest": "d3ec9ac3eb2392389b9f5112e85d8b43316494addb587ba7b7a9d61eac23af96",
+        "size": 33386945
+      },
+      {
+        "path": "tokenizer_config.json",
+        "digest": "2c084fd6725c2284e8aa6da095a8d036d48fe79665595bfcd50371821b620e44",
+        "size": 1157960
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.passage.reader</string>
+<key>CFBundleExecutable</key><string>Passage</string>
+<key>CFBundleName</key><string>Passage</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>Passage.icns</string>
+<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>CFBundleVersion</key><string>3</string>
+<key>NSMicrophoneUsageDescription</key><string>Follow narration playing aloud near your Mac.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Match speech to this book with on-device recognition only.</string>
+</dict></plist>
