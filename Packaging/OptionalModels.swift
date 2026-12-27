@@ -95,9 +95,7 @@ extension Installation {
             let source = "https://huggingface.co/"+manifest.repo+"/resolve/"+manifest.revision+"/"+file.path
             let partial = stage.appendingPathComponent(UUID().uuidString)
             modelProgress(fraction,"Downloading "+model.title+" · "+file.path)
-            try run(URL(fileURLWithPath:"/usr/bin/curl"),["-q","--proto","=https","--proto-redir","=https",
-                "-fsSL","--retry","2","--connect-timeout","30","--speed-time","90","--speed-limit","1024",
-                "--max-filesize",String(file.size),source,"-o",partial.path],"Download failed for "+model.title)
+            try download(source,to:partial,size:file.size,label:model.title+" · "+file.path)
             guard try file.verified(partial,check:check) else { throw InstallFailure("Checksum mismatch for "+file.path) }
             try check()
             let fm = FileManager.default

@@ -12,14 +12,14 @@ Passage’s original code, documentation, artwork, examples and test fixtures ar
 
 ## Get started
 
-This repository contains source code. Follow the [local build instructions](docs/Guide.md#build-and-verify) to build the reader and installer on an Apple Silicon Mac.
+[Get the latest Apple Silicon installer](https://github.com/amogiska/Passage/releases/latest) or [build from source](docs/Guide.md#build-and-verify).
 
-1. Open **Install Passage** from your local build.
+**The 0.2.2 installer is ad hoc signed and has not been notarized by Apple.** macOS may block it. Review [Apple’s guidance](https://support.apple.com/en-us/102445) and keep Gatekeeper enabled.
+
+1. Unzip the installer and open **Install Passage**. If you’re upgrading, quit Passage and move the previous `~/Applications/Passage.app` aside first. Keep your Application Support folder so your models and saved casts remain available.
 2. Choose **Qwen3-TTS** (3.1 GB, requires native Python 3.12) or **Kokoro** (166 MB, no Python). One model is enough.
 3. Review the downloads, install and open Passage. Press **⌘O** to open a book and **⌘R** to listen.
 
 Change models in **Settings → Speech** or assign character voices in **Settings → Voices**.
-
-The default local build isn’t notarized. If macOS blocks it, leave Gatekeeper enabled.
 
 [Reader guide](docs/Guide.md) · [Contributing](CONTRIBUTING.md)

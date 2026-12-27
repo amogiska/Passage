@@ -14,13 +14,16 @@ import Foundation
         setbuf(stdout,nil)
         do {
             let args = CommandLine.arguments
-            guard args.count == 7 else { throw InstallFailure("Use bash Checks/selected-installer.sh") }
+            let fresh = args.count == 9 && args[7] == "--approved-network-test" &&
+                engines.contains { $0.0 == args[8] }
+            guard args.count == 7 || fresh else { throw InstallFailure("Use bash Checks/selected-installer.sh") }
             let contents = URL(fileURLWithPath:args[1]).appendingPathComponent("Contents")
             let venv = URL(fileURLWithPath:args[2],isDirectory:true)
             for ((id,_,title),path) in zip(engines,args.dropFirst(3)) {
+                if fresh && id != args[8] { continue }
                 let begin = Date()
-                print("TEST offline install",id)
-                try check(id,title:title,source:URL(fileURLWithPath:path,isDirectory:true),venv:venv,contents:contents)
+                print(fresh ? "TEST fresh network install" : "TEST offline install",id)
+                try check(id,title:title,source:URL(fileURLWithPath:path,isDirectory:true),venv:venv,contents:contents,download:fresh)
                 print("PASS",id,"only, installed app auto-selected and played both voices in",
                       String(format:"%.2f",Date().timeIntervalSince(begin)),"seconds including setup")
             }
@@ -30,7 +33,7 @@ import Foundation
         }
     }
 
-    static func check(_ id:String,title:String,source:URL,venv:URL,contents:URL) throws {
+    static func check(_ id:String,title:String,source:URL,venv:URL,contents:URL,download:Bool) throws {
         let home = URL(fileURLWithPath:fm.currentDirectoryPath).appendingPathComponent("build/Single Model "+UUID().uuidString)
         try fm.createDirectory(at:home,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
         defer { try? fm.removeItem(at:home) }
@@ -50,12 +53,15 @@ import Foundation
         let fresh = try Installation(plan,selected:[id]).neededBytes()
         guard fresh > 0, !plan.hasApp else { throw InstallFailure("Fresh install did not request consent for "+id) }
         print("Fresh bytes",fresh)
-        if id != "kokoro" { try link(venv,to:runtime) }
-        try link(source,to:targets[id]!)
         let installation = Installation(plan,selected:[id])
-        let missing = try installation.neededBytes()
-        guard missing == 0 else { throw InstallFailure("Existing "+id+" still requires \(missing) bytes") }
-        try installation.install(allowDownload:false)
+        if !download {
+            if id != "kokoro" { try link(venv,to:runtime) }
+            try link(source,to:targets[id]!)
+            let missing = try installation.neededBytes()
+            guard missing == 0 else { throw InstallFailure("Existing "+id+" still requires \(missing) bytes") }
+        }
+        try installation.install(allowDownload:download)
+        guard try installation.neededBytes() == 0 else { throw InstallFailure("Incomplete install for "+id) }
         guard plan.hasApp, fm.fileExists(atPath:runtime.path) == (id != "kokoro") else {
             throw InstallFailure("Incorrect application or shared runtime for "+id)
         }

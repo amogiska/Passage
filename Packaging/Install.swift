@@ -47,6 +47,24 @@ final class Installation {
     func check() throws {
         if lock.withLock({stopped}) { throw CancellationError() }
     }
+    // Older curl versions apply --max-filesize to discarded redirect bodies
+    // as well. Allow bounded overhead, then verify the exact payload separately.
+    static func transferLimit(_ bytes:Int) -> Int {
+        min(bytes, Int.max - 65536) + 65536
+    }
+    func download(_ source:String, to partial:URL, size:Int, label:String) throws {
+        try check()
+        try run(URL(fileURLWithPath:"/usr/bin/curl"),[
+            "-q","--proto","=https","--proto-redir","=https","-fsSL",
+            "--retry","3","--connect-timeout","30","--speed-time","90","--speed-limit","1024",
+            "--max-filesize",String(Self.transferLimit(size)),source,"-o",partial.path
+        ],"Could not download "+label+". Retry setup to reuse verified files.")
+        try check()
+        let info = try partial.resourceValues(forKeys:[.isRegularFileKey,.fileSizeKey])
+        guard info.isRegularFile == true, info.fileSize == size else {
+            throw InstallFailure("Unexpected file size for "+label+". Retry setup.")
+        }
+    }
     func run(_ exe:URL,_ args:[String],_ hint:String,engine:SpeechChoice? = nil) throws {
         let task = Process(), output = Pipe()
         task.executableURL = exe
@@ -170,12 +188,10 @@ final class Installation {
                 data = cached
             } else {
                 guard allowDownload else { throw InstallFailure("Kokoro needs additional files. Review the download to continue.") }
-                modelProgress(fraction, file.converted == nil ? "Installing Kokoro v1.0" : "Adding character voices")
+                modelProgress(fraction, "Downloading Kokoro · "+file.remote)
                 let url = "https://huggingface.co/FluidInference/kokoro-82m-coreml/resolve/"+manifest.revision+"/"+file.remote
                 let part = stage.appendingPathComponent("asset.partial")
-                try run(URL(fileURLWithPath:"/usr/bin/curl"),["-q","--proto","=https","--proto-redir","=https",
-                    "-fsSL","--retry","2","--connect-timeout","20","--max-time","600","--max-filesize",String(file.size),
-                    url,"-o",part.path],"Could not download Kokoro. Check the connection and retry.")
+                try download(url,to:part,size:file.size,label:"Kokoro · "+file.remote)
                 data = try file.decode(Data(contentsOf:part))
             }
             try check()

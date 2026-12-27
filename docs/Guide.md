@@ -4,7 +4,7 @@
 
 ## Install Passage
 
-Follow the [installation steps](../README.md#get-started). Passage 0.2.1 selects Qwen by default. Version 0.2.0 selected Kokoro. You can choose either model alone.
+Follow the [installation steps](../README.md#get-started). Passage selects Qwen by default. You can choose Kokoro alone for a smaller setup without Python.
 
 Setup shows what’s missing before downloading. Models come from Hugging Face. Qwen, Breeze and Fish share an MLX Audio environment. Fresh setup requires native Python 3.12 and downloads packages from PyPI. Sizes below exclude these packages.
 
@@ -62,7 +62,7 @@ Use an Apple Silicon Swift toolchain with macOS 26 SDK or newer and the system l
 ```sh
 bash build.sh                 # build/Passage.app
 bash Packaging/installer.sh   # build/Install Passage.app
-bash Packaging/package.sh     # local ZIP and checksum in dist
+bash Packaging/package.sh --local  # unnotarized test ZIP under build/local
 bash integration.sh           # Qwen integration
 bash integration.sh --kokoro  # lightweight alternative
 bash integration.sh --all     # all four installed engines, fails on missing assets
@@ -75,6 +75,17 @@ The suite defaults to installed paths. For alternate test folders set absolute p
 After building, `bash Checks/installer.sh "/absolute/path/to/Kokoro-1.0"` exercises consent, cancellation, offline installation into a disposable home, real muted playback, reuse and refusal to overwrite altered files. Only use the separate network-test mode with permission. Integration uses invented fixtures for import, OCR, following, model selection, playback, casts, reopening, spread changes and speed. It writes synthetic WAVs and logs under build. Language model and ASR checks require already available local assets and report skips. The tests do not exercise live microphones, real Audible playback or every voice in every model.
 
 For an optional long-book regression, run `bash test.sh --speech-backend qwen --long-book "/path/to/book.pdf" "Name"` after building tests. Use a book of at least 50,000 words with an English name followed by speech tags in the first and last fifths. This checks selected turns and saved assignments, without rendering an entire book or saving its audio. It assumes a narrator tag within three clips of the final quote.
+
+## Preparing a notarized Mac release
+
+Use a clean checkout and an up-to-date macOS build host with Xcode or the matching command line tools. Local builds use ad hoc signatures. Never ship a local test ZIP.
+
+1. In Xcode, use a **Developer ID Application** signing identity. Get its fingerprint from `security find-identity -v -p codesigning` and export it as `PASSAGE_SIGN_ID`.
+2. Store notarization credentials interactively with `xcrun notarytool store-credentials Passage` and export `PASSAGE_NOTARY_PROFILE=Passage`. Keep credentials in Keychain.
+3. Run `bash Packaging/package.sh --release`. This sends the reader and installer to Apple's notary service separately. The script signs the helper first, staples the reader before signing its enclosing installer, and checks both apps again after extracting the final ZIP. Only verified release artifacts go to `dist/`. The script does not publish them.
+4. Test the final ZIP through a browser download on a clean Mac. Open it from Finder with Gatekeeper enabled. Test the installer and the installed reader independently. With network use approved, run `bash Checks/installer.sh --approved-network-test "/absolute/path/to/Install Passage.app"` to fetch Kokoro in a disposable home. Also test the default MLX setup without a preexisting environment. Tests using cached files alone cannot verify downloads.
+
+For a fresh single-engine test, run `bash Checks/selected-installer.sh "/absolute/path/to/Install Passage.app" --approved-network-test qwen`. This downloads the full checkpoint and Python packages into a temporary home and deletes them after the test. Substitute another engine ID only after checking its size and accepting the applicable terms. Omit the flag and engine ID for the offline four-engine test.
 
 ## Adding an engine
 

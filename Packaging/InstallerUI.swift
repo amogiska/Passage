@@ -182,7 +182,8 @@ struct InstallerView:View {
             VStack(spacing:14) {
                 Image(nsImage:NSApplication.shared.applicationIconImage).resizable().frame(width:126,height:126)
                 Text("Passage").font(.system(size:27,weight:.medium,design:.serif)).foregroundStyle(.white)
-                Text("MAC  •  0.2.0").font(.caption.weight(.medium)).tracking(1.6).foregroundStyle(.white.opacity(0.68))
+                Text("MAC  •  " + (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""))
+                    .font(.caption.weight(.medium)).tracking(1.6).foregroundStyle(.white.opacity(0.68))
             }.frame(width:194).frame(maxHeight:.infinity)
              .background(LinearGradient(colors:[Color(red:0.19,green:0.25,blue:0.46),Color(red:0.06,green:0.08,blue:0.16)],startPoint:.topLeading,endPoint:.bottomTrailing))
             VStack(alignment:.leading,spacing:16) {

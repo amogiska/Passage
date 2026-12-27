@@ -11,6 +11,24 @@ import SwiftUI
         defer { try? fm.removeItem(at:home) }
         let plan = InstallPlan(payload:contents.appendingPathComponent("Helpers/Passage.app"),
                                resources:contents.appendingPathComponent("Resources"),home:home)
+        // A redirect can be larger than a small metadata file. Only the transport
+        // gets headroom. An oversized or corrupt final file must never pass.
+        let metadata = try KokoroAssets.read(plan.resources).files.first { $0.size == 243 }!
+        precondition(Installation.transferLimit(metadata.size) > 1143)
+        precondition(Installation.transferLimit(metadata.size) <= metadata.size + 65536)
+        for size in [metadata.size-1, metadata.size, metadata.size+1] {
+            let bad = Data(repeating:0,count:size)
+            do {
+                _ = try metadata.decode(bad)
+                fatalError("Invalid Kokoro data accepted")
+            } catch is InstallFailure {}
+            let mlx = WeightManifest.Weight(path:"probe",digest:metadata.digest,size:metadata.size)
+            let probe = home.appendingPathComponent("probe")
+            try bad.write(to:probe)
+            let valid = try mlx.verified(probe,check:{})
+            precondition(!valid)
+        }
+        print("PASS redirect allowance and strict Kokoro/MLX payload checks")
         let wizard = Wizard(plan:plan)
         precondition(wizard.selected == ["qwen"] && Installation(plan).selected == wizard.selected)
         print("PASS Qwen alone preselected")
